@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ROB HUB — Ecossistema de Soluções Inteligentes</title>
-  <link id="siteFavicon" rel="icon" type="image/jpeg" href="assets/RobHub_2.jpeg" />
+  <link id="siteFavicon" rel="icon" type="image/jpeg" href="assets/icon-rob-hob.jpg" />
   <style>
     :root {
       --bg-deep: #070b14;
@@ -707,9 +707,10 @@
         <div class="brand-logo-wrap" id="brandLogoWrap">
           <img
             id="brandLogoImg"
-            src="assets/RobHub_2.jpeg"
+            src="assets/icon-rob-hob.jpg"
             alt="Ícone ROB HUB"
-            onerror="this.style.display='none'; document.getElementById('brandLogoSvg').style.display='block';"
+            data-fallbacks='["assets/icon-rob-hob.jpeg","assets/icon-rob-hob.png"]'
+            onerror="handleImgFallback(this, () => { document.getElementById('brandLogoSvg').style.display='block'; });"
           />
           <svg
             id="brandLogoSvg"
@@ -871,8 +872,8 @@
     const HUB_DATA = {
       name: "ROB HUB",
       subtitle: "Ecossistema de Soluções Inteligentes",
-      version: "v1.4.0",
-      logoUrl: "assets/RobHub_2.jpeg",
+      version: "v1.4.1",
+      logoUrl: "assets/icon-rob-hob.jpg",
       supportEmail: "robhubsuporte@gmail.com",
       description:
         "Núcleo central que conecta ferramentas digitais independentes em uma arquitetura modular e escalável. Do áudio e leitura assistida à simulação e inteligência aplicada, tudo sob a mesma identidade.",
@@ -893,7 +894,7 @@
           status: "Ativo",
           iconColor: "cyan",
           iconHtml:
-            '<img src="assets/icon-robvox.jpg" alt="Ícone RobVox" onerror="this.remove();" />'
+            '<img src="assets/icon-robox.jpg" alt="Ícone RobVox" data-fallbacks=\'["assets/icon-robox.jpeg","assets/icon-robox.png"]\' onerror="handleImgFallback(this);" />'
         },
         {
           id: "robsim",
@@ -906,7 +907,7 @@
           status: "Ativo",
           iconColor: "cyan",
           iconHtml:
-            '<img src="assets/icon-robsim.jpeg" alt="Ícone RobSim" onerror="this.remove();" />'
+            '<img src="assets/icon-robsim.jpg" alt="Ícone RobSim" data-fallbacks=\'["assets/icon-robsim.jpeg","assets/icon-robsim.png"]\' onerror="handleImgFallback(this);" />'
         },
         {
           id: "robsynapse",
@@ -919,13 +920,25 @@
           status: "Em evolução",
           iconColor: "violet",
           iconHtml:
-            '<img src="assets/icon-robsynapse.jpeg" alt="Ícone RobSynapse" onerror="this.remove();" />'
+            '<img src="assets/icon-robsynapse.jpg" alt="Ícone RobSynapse" data-fallbacks=\'["assets/icon-robsynapse.jpeg","assets/icon-robsynapse.png"]\' onerror="handleImgFallback(this);" />'
         }
       ]
     };
 
     let activeCategory = "Todos";
     let searchTerm = "";
+
+    function handleImgFallback(img, onExhausted) {
+      const queue = JSON.parse(img.dataset.fallbacks || "[]");
+      if (queue.length > 0) {
+        const nextSrc = queue.shift();
+        img.dataset.fallbacks = JSON.stringify(queue);
+        img.src = nextSrc;
+      } else {
+        img.style.display = "none";
+        if (typeof onExhausted === "function") onExhausted();
+      }
+    }
 
     function applyBrandAssets() {
       const logoImg = document.getElementById("brandLogoImg");
