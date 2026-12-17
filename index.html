@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ROB HUB — Ecossistema de Soluções Inteligentes</title>
-  <link rel="icon" type="image/jpeg" href="assets/RobHub_2.jpeg" />
+  <link id="siteFavicon" rel="icon" type="image/jpeg" href="assets/RobHub_2.jpeg" />
   <style>
     :root {
       --bg-deep: #070b14;
@@ -63,7 +63,6 @@
       width: 100%;
     }
 
-    /* HEADER */
     .topbar {
       display: flex;
       align-items: center;
@@ -278,7 +277,6 @@
       background: rgba(34, 211, 238, 0.08);
     }
 
-    /* MAIN */
     .main-area {
       flex: 1;
       overflow-y: auto;
@@ -305,7 +303,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HERO */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.08fr 1fr;
@@ -372,7 +369,6 @@
       font-weight: 800;
     }
 
-    /* MODULE CARDS WITH SPOTLIGHT */
     .cards-stack {
       display: flex;
       flex-direction: column;
@@ -483,7 +479,6 @@
       color: #e2e8f0;
     }
 
-    /* FILTERS & SECTION HEAD */
     .section-head {
       display: flex;
       align-items: flex-end;
@@ -528,7 +523,6 @@
       font-weight: 600;
     }
 
-    /* GOVERNANCE */
     .gov-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -567,7 +561,6 @@
       text-decoration: underline;
     }
 
-    /* FOOTER */
     .footer {
       padding: 12px 28px;
       border-top: 1px solid var(--border-subtle);
@@ -587,7 +580,6 @@
       text-decoration: underline;
     }
 
-    /* MODAL */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -653,7 +645,6 @@
       margin-top: 20px;
     }
 
-    /* TOAST */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -713,18 +704,20 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand" onclick="switchTab('inicio')">
-        <div class="brand-logo-wrap">
+        <div class="brand-logo-wrap" id="brandLogoWrap">
           <img
+            id="brandLogoImg"
             src="assets/RobHub_2.jpeg"
-            alt="Logo ROB HUB"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            alt="Ícone ROB HUB"
+            onerror="this.style.display='none'; document.getElementById('brandLogoSvg').style.display='block';"
           />
           <svg
+            id="brandLogoSvg"
             viewBox="0 0 64 64"
             width="34"
             height="34"
             style="display:none;"
-            aria-label="ROB HUB R"
+            aria-label="Ícone ROB HUB"
           >
             <defs>
               <linearGradient id="rGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -788,7 +781,6 @@
     </header>
 
     <main class="main-area">
-      <!-- INÍCIO -->
       <section class="tab-panel active" id="tab-inicio">
         <div class="hero-grid">
           <div>
@@ -806,19 +798,17 @@
         </div>
       </section>
 
-      <!-- ECOSSISTEMA -->
       <section class="tab-panel" id="tab-ecossistema">
         <div class="section-head">
           <div>
             <h2>Módulos do Ecossistema</h2>
-            <p>Seleciona uma solução para ver detalhes técnicos ou abrir diretamente.</p>
+            <p>Selecione uma solução para visualizar detalhes técnicos ou acessar diretamente.</p>
           </div>
           <div class="filter-row" id="categoryFilters"></div>
         </div>
         <div class="cards-grid" id="ecoGrid"></div>
       </section>
 
-      <!-- GOVERNANÇA -->
       <section class="tab-panel" id="tab-governanca">
         <div class="section-head">
           <div>
@@ -830,24 +820,24 @@
           <div class="gov-card">
             <h3>Privacidade e Dados (LGPD)</h3>
             <p>
-              O portal ROB HUB atua como ponto central de navegação e não realiza recolha automatizada
+              O portal ROB HUB atua como ponto central de navegação e não realiza coleta automatizada
               de dados pessoais sensíveis. Preferências visuais de acessibilidade (como alto contraste)
-              ficam guardadas apenas no navegador do visitante.
+              ficam restritas localmente ao navegador do visitante.
             </p>
           </div>
           <div class="gov-card">
-            <h3>Termos de Uso e Âmbito</h3>
+            <h3>Termos de Uso e Escopo</h3>
             <p>
-              Cada aplicação integrada (RobVox, RobSim e RobSynapse) tem função própria e autonomia
-              operacional. Projetos em fase de validação académica ou beta devem ser usados de acordo
-              com os respetivos avisos de versão.
+              Cada aplicação integrada (RobVox, RobSim e RobSynapse) possui finalidade própria e
+              autonomia operacional. Projetos em fase de validação acadêmica ou beta devem ser
+              utilizados conforme seus respectivos avisos de versão.
             </p>
           </div>
           <div class="gov-card">
             <h3>Propriedade Intelectual e Suporte</h3>
             <p>
               A identidade visual, o emblema R e a arquitetura deste ecossistema pertencem ao ROB HUB.
-              Para questões, parcerias ou suporte técnico, envia mensagem para
+              Para dúvidas, parcerias ou suporte técnico, escreva para
               <a href="mailto:robhubsuporte@gmail.com">robhubsuporte@gmail.com</a>.
             </p>
           </div>
@@ -858,7 +848,6 @@
     <footer class="footer" id="siteFooter"></footer>
   </div>
 
-  <!-- MODAL -->
   <div class="modal-overlay" id="moduleModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div class="modal-header">
@@ -883,12 +872,13 @@
       name: "ROB HUB",
       subtitle: "Ecossistema de Soluções Inteligentes",
       version: "v1.4.0",
+      logoUrl: "assets/RobHub_2.jpeg",
       supportEmail: "robhubsuporte@gmail.com",
       description:
-        "Núcleo central que liga ferramentas digitais independentes numa arquitetura modular e escalável. Do áudio e leitura assistida à simulação e inteligência aplicada, tudo sob a mesma identidade.",
+        "Núcleo central que conecta ferramentas digitais independentes em uma arquitetura modular e escalável. Do áudio e leitura assistida à simulação e inteligência aplicada, tudo sob a mesma identidade.",
       checklist: [
         "Sistema Operacional Online",
-        "Ligação Segura SSL",
+        "Conexão Segura SSL",
         "Suporte oficial: robhubsuporte@gmail.com"
       ],
       modules: [
@@ -898,7 +888,7 @@
           category: "Voz & Acessibilidade",
           shortDesc: "Leitor e narrador inteligente de PDFs e documentos em áudio.",
           fullDesc:
-            "Aplicação focada na leitura fluida e acessibilidade de PDFs e documentos longos, com filtragem de texto e recursos híbridos de narração em áudio.",
+            "Aplicação voltada à leitura fluida e acessibilidade de PDFs e documentos longos, com filtragem de texto e recursos híbridos de narração em áudio.",
           url: "https://robvox.vercel.app",
           status: "Ativo",
           iconColor: "cyan",
@@ -936,6 +926,17 @@
 
     let activeCategory = "Todos";
     let searchTerm = "";
+
+    function applyBrandAssets() {
+      const logoImg = document.getElementById("brandLogoImg");
+      const favicon = document.getElementById("siteFavicon");
+      if (logoImg && HUB_DATA.logoUrl) {
+        logoImg.src = HUB_DATA.logoUrl;
+      }
+      if (favicon && HUB_DATA.logoUrl) {
+        favicon.href = HUB_DATA.logoUrl;
+      }
+    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1042,7 +1043,7 @@
       if (!mod) return;
       document.getElementById("modalTitle").textContent = mod.name;
       document.getElementById("modalDesc").textContent = mod.fullDesc;
-      document.getElementById("modalMeta").innerHTML = `Categoria: <strong>${mod.category}</strong> • Estado: <strong>${mod.status}</strong> • Suporte: <a href="mailto:${HUB_DATA.supportEmail}" style="color:var(--cyan);">${HUB_DATA.supportEmail}</a>`;
+      document.getElementById("modalMeta").innerHTML = `Categoria: <strong>${mod.category}</strong> • Status: <strong>${mod.status}</strong> • Suporte: <a href="mailto:${HUB_DATA.supportEmail}" style="color:var(--cyan);">${HUB_DATA.supportEmail}</a>`;
       const link = document.getElementById("modalLink");
       link.href = mod.url;
       document.getElementById("moduleModal").classList.add("open");
@@ -1126,6 +1127,7 @@
       document.body.classList.add("high-contrast");
       document.getElementById("contrastToggle").classList.add("active");
     }
+    applyBrandAssets();
     renderHero();
     renderFilters();
     renderEcoGrid();
