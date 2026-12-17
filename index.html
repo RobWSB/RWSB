@@ -1,55 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rob | Hub — Tecnologias Educacionais &amp; Simulação Clínica</title>
-  <meta name="description" content="Marca-mãe e vitrine oficial do ecossistema Rob | Hub: leitura inteligente (RobVox), simulação clínica em UTI (RobSim) e raciocínio neurofuncional (RobSynapse)." />
-
-  <!-- Fontes Google: Inter, Plus Jakarta Sans e JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <title>ROB HUB — Ecossistema de Soluções Inteligentes</title>
+  <link rel="icon" type="image/jpeg" href="assets/RobHub_2.jpeg" />
+  <meta name="description" content="ROB HUB: O núcleo central de tecnologia e inteligência integrada. RobVox, RobSim e RobSynapse." />
+  <!-- ============================================================
+       REGRA CRÍTICA SOBRE A LOGO OFICIAL (NÃO ALTERAR)
+       Caminho oficial: assets/RobHub_2.jpeg
+       Mantenha o arquivo RobHub_2.jpeg dentro da pasta assets/
+       ao lado deste index.html antes de subir para o GitHub/Vercel.
+       ============================================================ -->
+  <link rel="icon" type="image/jpeg" href="assets/RobHub_2.jpeg" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#080B10',
-              900: '#0E131B',
-              800: '#151C28',
-            },
-            robhub: {
-              DEFAULT: '#3B82F6',
-              dark: '#2563EB',
-              light: '#60A5FA',
-            },
-            robvox: {
-              DEFAULT: '#10B981',
-              light: '#34D399',
-            },
-            robsim: {
-              DEFAULT: '#0EA5E9',
-              teal: '#14B8A6',
-            },
-            robsynapse: {
-              DEFAULT: '#8B5CF6',
-              light: '#A78BFA',
-              indigo: '#4F46E5',
-            },
-            robexpand: {
-              DEFAULT: '#F59E0B',
-            }
           }
         }
       }
@@ -57,941 +35,1291 @@
   </script>
 
   <style>
-    body {
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    /* ============================================================
+       DESIGN SYSTEM — TOKENS DE COR E SUPERFÍCIE
+       ============================================================ */
+    :root {
+      --bg-main: #070B14;
+      --bg-card-glass: rgba(15, 23, 42, 0.76);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(34, 211, 238, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-cyan: #22D3EE;
+      --accent-violet: #8B5CF6;
+      --accent-gradient: linear-gradient(135deg, #22D3EE 0%, #0EA5E9 100%);
+      --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+    }
+
+    /* Modo Alto Contraste (Acessibilidade) */
+    body.high-contrast {
+      --bg-main: #020617;
+      --bg-card-glass: rgba(11, 17, 32, 0.96);
+      --border-subtle: rgba(248, 250, 252, 0.45);
+      --border-hover: #67E8F9;
+      --text-primary: #FFFFFF;
+      --text-secondary: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Animação das barras de onda sonora do RobVox */
-    @keyframes soundWave {
-      0%, 100% { transform: scaleY(0.28); }
-      50% { transform: scaleY(1); }
-    }
-    .wave-bar {
-      transform-origin: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .wave-playing .wave-bar {
-      animation: soundWave var(--wave-duration, 1s) ease-in-out infinite;
-      animation-delay: var(--wave-delay, 0s);
+    /* Barra superior e rodapé com glassmorphism */
+    .glass-bar {
+      background-color: rgba(7, 11, 20, 0.88);
+      border-color: var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    /* Aura institucional no topo da página */
-    .hero-glow {
-      background:
-        radial-gradient(60% 48% at 50% 0%, rgba(59, 130, 246, 0.12) 0%, rgba(16, 185, 129, 0.05) 38%, rgba(14, 165, 233, 0.05) 62%, rgba(139, 92, 246, 0.06) 85%, transparent 100%);
-    }
-    html:not(.dark) .hero-glow {
-      background:
-        radial-gradient(60% 48% at 50% 0%, rgba(59, 130, 246, 0.09) 0%, rgba(16, 185, 129, 0.04) 40%, rgba(139, 92, 246, 0.05) 80%, transparent 100%);
-    }
-
-    /* Grade arquitetônica sutil no fundo */
-    .tech-grid {
-      background-size: 40px 40px;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-    }
-    html:not(.dark) .tech-grid {
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    /* Cartões translúcidos */
+    .glass-card {
+      background-color: var(--bg-card-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
-    /* Esconder scrollbar horizontal em listas de pills */
-    .no-scrollbar::-webkit-scrollbar {
+    /* Efeito interativo nos bloquinhos com brilho que segue o cursor */
+    .glass-card-interactive {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card-interactive::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(34, 211, 238, 0.28),
+        transparent 62%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-card-interactive:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card-interactive:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: var(--border-hover);
+      background-color: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 20px 40px -16px rgba(34, 211, 238, 0.28), 0 0 0 1px rgba(34, 211, 238, 0.14);
+    }
+
+    .glass-card-interactive:active {
+      transform: translateY(-1px) scale(0.995);
+    }
+
+    /* Micro-animação no ícone do bloquinho ao passar o mouse */
+    .module-icon-box {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
+    .glass-card-interactive:hover .module-icon-box {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+    }
+
+    /* Entrada escalonada dos bloquinhos */
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-stagger {
+      opacity: 0;
+      animation: cardPopIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Botão primário em gradiente ciano/azul */
+    .btn-cyan {
+      background: var(--accent-gradient);
+      color: #06131F;
+      font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-cyan:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px rgba(34, 211, 238, 0.5);
+    }
+
+    /* Animação de troca de aba SPA */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .spa-view {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .spa-view.active {
+      display: block;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Aba ativa no cabeçalho com indicador ciano na base */
+    .nav-tab {
+      position: relative;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #94A3B8;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-tab:hover {
+      color: #F8FAFC;
+    }
+
+    .nav-tab.active {
+      color: #22D3EE;
+      background: linear-gradient(180deg, transparent 0%, rgba(34, 211, 238, 0.1) 100%);
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #22D3EE;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+    }
+
+    /* Barra de rolagem discreta (usada apenas internamente se a tela for muito pequena) */
+    .inner-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .inner-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .inner-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+    }
+    .inner-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.45);
     }
   </style>
 </head>
+<body class="overflow-hidden selection:bg-cyan-400/30 selection:text-cyan-100">
 
-<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-300 selection:bg-robhub/30 selection:text-robhub-light overflow-x-hidden">
+  <!-- ============================================================
+       CANVAS INTERATIVO DE FUNDO (REDE NEURAL / SINAPSES)
+       ============================================================ -->
+  <canvas id="neuralCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85" aria-hidden="true"></canvas>
 
-  <!-- Aura institucional & malha arquitetônica -->
-  <div class="pointer-events-none fixed inset-x-0 top-0 h-[580px] hero-glow tech-grid -z-10"></div>
+  <!-- Gradiente radial sutil de profundidade -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_10%_85%,rgba(34,211,238,0.10),transparent_42%),radial-gradient(circle_at_92%_18%,rgba(139,92,246,0.10),transparent_45%)]" aria-hidden="true"></div>
 
-  <!-- =====================================================================
-       1. NAVBAR FIXA — MARCA-MÃE ROB | HUB
-  ====================================================================== -->
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/[0.07] bg-white/85 dark:bg-obsidian-950/80 backdrop-blur-xl transition-colors duration-300">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+  <!-- ============================================================
+       SHELL PRINCIPAL DA SPA (TRAVADO EM 100dvh)
+       ============================================================ -->
+  <div class="relative z-10 flex flex-col h-[100dvh] w-full overflow-hidden">
 
-      <!-- Logotipo Vetorial Oficial do Rob | Hub -->
-      <a href="#inicio" class="group flex items-center gap-3 focus:outline-none">
-        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-robhub/10 border border-robhub/30 group-hover:border-robhub/70 group-hover:bg-robhub/15 transition-all">
-          <!-- Símbolo geométrico: Hexágono Núcleo + 3 nós conectados formando um 'R' -->
-          <svg class="h-5 w-5 text-robhub" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Contorno hexagonal institucional -->
-            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.45"/>
-            <!-- Haste vertical e arco formando o R conectado aos nós -->
-            <path d="M13 25V11H19.5C22.2 11 24 12.6 24 15C24 17.3 22.3 18.8 19.8 19H13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18.8 19L23.5 25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- 3 Nós do Ecossistema (RobVox, RobSim, RobSynapse) -->
-            <circle cx="13" cy="11" r="2.1" fill="#10B981"/>
-            <circle cx="24" cy="15" r="2.1" fill="#0EA5E9"/>
-            <circle cx="23.5" cy="25" r="2.1" fill="#8B5CF6"/>
+    <!-- 1. CABEÇALHO FIXO (HEADER) -->
+    <header class="shrink-0 h-16 sm:h-[72px] glass-bar border-b px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+      
+      <!-- ESQUERDA: LOGO OFICIAL ROB HUB (assets/RobHub_2.jpeg com fallback SVG do R de circuitos) -->
+      <button type="button" onclick="switchView('inicio')" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer shrink-0" aria-label="ROB HUB — Ir para Início">
+        <div class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center shrink-0 bg-[#070B14] border border-cyan-400/25 shadow-[0_0_16px_rgba(34,211,238,0.2)]">
+          <img
+            id="brandLogoImg"
+            src="assets/RobHub_2.jpeg"
+            alt="ROB HUB — Logo Oficial"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <!-- Fallback SVG fiel ao emblema 'R' aprovado caso assets/RobHub_2.jpeg não esteja na pasta -->
+          <svg style="display:none;" class="w-10 h-10 p-0.5 drop-shadow-[0_0_12px_rgba(34,211,238,0.35)]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema R ROB HUB">
+            <defs>
+              <linearGradient id="robRGrad" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="52%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#8B5CF6" />
+              </linearGradient>
+              <radialGradient id="robCoreGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#67E8F9" />
+                <stop offset="100%" stop-color="#6366F1" />
+              </radialGradient>
+            </defs>
+            <path d="M16 14H44C56.5 14 66 23.2 66 34.5C66 43.2 60.2 50.4 51.8 53.2L65 69H52.5L39.5 53.2H31V69H18V39C18 33 21.5 28 27 25.5" stroke="url(#robRGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(15, 23, 42, 0.45)" />
+            <path d="M23.5 64V40C23.5 36.2 25.5 33 28.5 31" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" />
+            <circle cx="23.5" cy="60.5" r="2.2" fill="#22D3EE" />
+            <path d="M24 19.5H42C49.5 19.5 56 24.5 58 31.5" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" />
+            <circle cx="29" cy="19.5" r="2.2" fill="#22D3EE" />
+            <path d="M46 25.5C50.5 27.5 53.5 31.5 53.5 36.5C53.5 41.2 50.8 45.2 46.8 47.2" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" />
+            <circle cx="53.5" cy="36.5" r="2" fill="#8B5CF6" />
+            <path d="M42.5 51L56.5 66" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" />
+            <circle cx="54" cy="63.5" r="2.2" fill="#8B5CF6" />
+            <circle cx="40" cy="36.5" r="9.5" stroke="url(#robRGrad)" stroke-width="2.6" fill="rgba(7, 11, 20, 0.85)" />
+            <circle cx="40" cy="36.5" r="4.8" fill="url(#robCoreGrad)" />
           </svg>
         </div>
-        <div class="flex flex-col">
-          <span class="font-display text-[17px] leading-none tracking-tight text-slate-900 dark:text-white">
-            <strong class="font-extrabold tracking-[-0.03em]">Rob</strong>
-            <span class="mx-1 font-light text-slate-300 dark:text-slate-600">|</span>
-            <span class="font-medium text-slate-700 dark:text-slate-200">Hub</span>
-          </span>
-          <span class="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.22em] text-robhub uppercase">
-            Ecosystem
-          </span>
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg sm:text-xl tracking-tight text-white">
+            ROB <span class="text-cyan-400">HUB</span>
+          </div>
+          <div class="text-[9px] sm:text-[10px] font-medium text-slate-400 tracking-[0.14em] uppercase">
+            Ecossistema de Soluções Inteligentes
+          </div>
         </div>
-      </a>
+      </button>
 
-      <!-- Links de Navegação (Desktop) -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400">
-        <a href="#inicio" class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/[0.05] dark:hover:text-white transition-colors">Início</a>
-        <a href="#ecossistema" class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-robhub dark:hover:bg-white/[0.05] dark:hover:text-robhub-light transition-colors">Ecossistema</a>
-        <a href="#manifesto" class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/[0.05] dark:hover:text-white transition-colors">Manifesto</a>
-        <a href="#identidade" class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/[0.05] dark:hover:text-white transition-colors">Brand System</a>
-        <a href="#workspace" class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/[0.05] dark:hover:text-white transition-colors">Workspace</a>
+      <!-- CENTRO: ABAS DE NAVEGAÇÃO DESKTOP -->
+      <nav class="hidden lg:flex items-center h-full gap-1" aria-label="Navegação principal">
+        <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-tab active">
+          Início
+        </button>
+        <button type="button" data-nav="ecossistema" onclick="switchView('ecossistema')" class="nav-tab">
+          Ecossistema
+        </button>
+        <button type="button" data-nav="governanca" onclick="switchView('governanca')" class="nav-tab">
+          Governança
+        </button>
+        <button type="button" data-nav="configuracoes" onclick="switchView('configuracoes')" class="nav-tab">
+          Configurações
+        </button>
       </nav>
 
-      <!-- Ações da Direita: Tema + Configurar Links + Menu Mobile -->
-      <div class="flex items-center gap-2">
-        <!-- Botão Alternar Claro / Escuro -->
-        <button id="themeToggle" type="button" aria-label="Alternar tema claro ou escuro"
-          class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-600 dark:text-slate-300 hover:border-robhub/40 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors">
-          <svg id="iconSun" class="hidden dark:block h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      <!-- DIREITA: STATUS, BUSCA COMPACTA, ENGRENAGEM E CTA -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Indicador Sistema Ativo -->
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Sistema Ativo
+        </span>
+
+        <!-- Barra de busca compacta (filtra os módulos na aba Ecossistema) -->
+        <div class="hidden xl:flex items-center relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <svg id="iconMoon" class="block dark:hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          <input
+            id="headerSearch"
+            type="search"
+            placeholder="Buscar módulos..."
+            oninput="handleSearchInput(this.value)"
+            class="w-44 focus:w-52 transition-all pl-9 pr-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            aria-label="Buscar módulos"
+          />
+        </div>
+
+        <button
+          type="button"
+          onclick="switchView('configuracoes')"
+          title="Abrir Configurações"
+          aria-label="Abrir Configurações"
+          class="p-2 rounded-lg text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 hover:border-cyan-400/50 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
-        <!-- Botão Configurar Links -->
-        <button id="openConfigBtn" type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-robhub/50 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition-all">
-          <svg class="h-3.5 w-3.5 text-robhub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <span class="hidden sm:inline">Configurar Links</span>
-          <span class="sm:hidden">Links</span>
+        <button
+          type="button"
+          onclick="switchView('ecossistema')"
+          class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-xs font-bold btn-cyan cursor-pointer shadow-md shadow-cyan-500/20"
+        >
+          Acessar Plataforma
         </button>
 
-        <!-- Botão Menu Mobile -->
-        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu"
-          class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-600 dark:text-slate-300">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="lg:hidden p-2 rounded-lg text-slate-200 bg-slate-900/90 border border-slate-700/70 hover:border-cyan-400/50 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
           </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu Mobile Recolhível -->
+    <div id="mobileMenu" class="hidden lg:hidden shrink-0 glass-bar border-b px-4 py-3 z-20 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-nav-mobile="inicio" onclick="switchView('inicio'); toggleMobileMenu(false);" class="px-3 py-2 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-center cursor-pointer">
+          Início
+        </button>
+        <button type="button" data-nav-mobile="ecossistema" onclick="switchView('ecossistema'); toggleMobileMenu(false);" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900/70 border border-slate-800 text-center cursor-pointer">
+          Ecossistema
+        </button>
+        <button type="button" data-nav-mobile="governanca" onclick="switchView('governanca'); toggleMobileMenu(false);" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900/70 border border-slate-800 text-center cursor-pointer">
+          Governança
+        </button>
+        <button type="button" data-nav-mobile="configuracoes" onclick="switchView('configuracoes'); toggleMobileMenu(false);" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900/70 border border-slate-800 text-center cursor-pointer">
+          Configurações
         </button>
       </div>
     </div>
 
-    <!-- Menu Mobile Expansível -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-white/[0.06] bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="#inicio" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]">Início</a>
-      <a href="#ecossistema" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-robhub hover:bg-slate-100 dark:hover:bg-white/[0.05]">Ecossistema de Soluções</a>
-      <a href="#manifesto" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]">Manifesto &amp; Pilares</a>
-      <a href="#identidade" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]">Brand System</a>
-      <a href="#workspace" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]">Workspace &amp; Suporte</a>
-    </div>
-  </header>
+    <!-- 2. ÁREA PRINCIPAL (TRAVADA NO DESKTOP / SCROLL INTERNO NO CELULAR) -->
+    <main class="flex-1 inner-scroll overflow-y-auto px-4 sm:px-8 lg:px-14 py-6">
+      <div class="max-w-6xl mx-auto min-h-full flex flex-col justify-center">
 
-  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-    <!-- =====================================================================
-         2. HERO INSTITUCIONAL & POSICIONAMENTO DA MARCA-MÃE
-    ====================================================================== -->
-    <section id="inicio" class="pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
-      <!-- Selo Institucional Casa Endossada -->
-      <div class="inline-flex items-center gap-2 rounded-full border border-robhub/30 bg-robhub/[0.08] px-3.5 py-1.5 text-xs font-medium text-robhub-dark dark:text-robhub-light mb-6">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-robhub opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-robhub"></span>
-        </span>
-        <span class="font-mono text-[11px] uppercase tracking-wider">Estúdio &amp; Holding Educacional</span>
-      </div>
-
-      <!-- Título Institucional Impactante -->
-      <h1 class="mx-auto max-w-4xl font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
-        Tecnologias educacionais e simulação clínica com
-        <span class="bg-gradient-to-r from-robhub via-robsim to-robsynapse bg-clip-text text-transparent">
-          rigor científico.
-        </span>
-      </h1>
-
-      <!-- Subtítulo apresentando o Rob | Hub como vitrine oficial -->
-      <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-        O <strong class="font-semibold text-slate-900 dark:text-white">Rob | Hub</strong> é a marca-mãe e vitrine oficial que conecta, valida e impulsiona nossas plataformas de leitura acadêmica, terapia intensiva e inteligência neurofuncional.
-      </p>
-
-      <!-- CTAs principais -->
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#ecossistema"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-robhub px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-robhub/25 hover:bg-robhub-dark active:scale-[0.98] transition-all">
-          <span>Explorar Ecossistema</span>
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M19 12l-7 7-7-7"></path>
-          </svg>
-        </a>
-
-        <a href="#identidade"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-white/12 bg-white dark:bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-robhub/50 hover:bg-slate-50 dark:hover:bg-white/[0.06] active:scale-[0.98] transition-all">
-          <span>Identidade &amp; Brand System</span>
-        </a>
-      </div>
-
-      <!-- Métricas / Pilares de Destaque -->
-      <div class="mx-auto mt-12 grid max-w-4xl grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-        <div class="rounded-2xl border border-slate-200/90 dark:border-white/[0.07] bg-white/80 dark:bg-obsidian-900/60 p-4 backdrop-blur-sm">
-          <div class="flex items-center gap-2.5 text-robhub mb-1.5">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-            </svg>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider">Pilar 01</span>
-          </div>
-          <h2 class="font-display text-sm font-bold text-slate-900 dark:text-white">Rigor Científico</h2>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Modelagem fisiológica e protocolos clínicos alinhados à prática baseada em evidências.</p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200/90 dark:border-white/[0.07] bg-white/80 dark:bg-obsidian-900/60 p-4 backdrop-blur-sm">
-          <div class="flex items-center gap-2.5 text-robvox mb-1.5">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider">Pilar 02</span>
-          </div>
-          <h2 class="font-display text-sm font-bold text-slate-900 dark:text-white">Multiplataforma &amp; Offline</h2>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Execução leve no navegador e dispositivos móveis, pronta para salas de aula e beira-leito.</p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200/90 dark:border-white/[0.07] bg-white/80 dark:bg-obsidian-900/60 p-4 backdrop-blur-sm">
-          <div class="flex items-center gap-2.5 text-robsynapse mb-1.5">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider">Pilar 03</span>
-          </div>
-          <h2 class="font-display text-sm font-bold text-slate-900 dark:text-white">Experiência Interativa</h2>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Simulações em tempo real, síntese neural e leitura assistida para aprendizagem ativa.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         3. GRADE ESCALÁVEL DO ECOSSISTEMA (CASA ENDOSSADA)
-    ====================================================================== -->
-    <section id="ecossistema" class="py-8 sm:py-12">
-      <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-robhub">Portfólio &amp; Produtos</span>
-          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Ecossistema Rob | Hub</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
-          Cada solução possui identidade funcional própria e carrega o selo de qualidade <strong class="font-medium text-slate-700 dark:text-slate-300">Rob | Hub Ecosystem</strong>.
-        </p>
-      </div>
-
-      <!-- Grid 3 Colunas Escalável -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-
-        <!-- ================= CARD 1: ROBVOX (#10B981 ESMERALDA) ================= -->
-        <article id="card-robvox" class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/80 p-6 shadow-sm dark:shadow-none hover:border-robvox/50 transition-all duration-300">
-          <div class="pointer-events-none absolute -top-24 -right-24 h-52 w-52 rounded-full bg-robvox/10 blur-3xl group-hover:bg-robvox/15 transition-colors"></div>
-
-          <div>
-            <!-- Assinatura Casa Endossada -->
-            <div class="mb-4 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                <span class="h-1.5 w-1.5 rounded-full bg-robhub"></span>
-                Rob | Hub Ecosystem
-              </span>
-              <span class="rounded-full bg-robvox/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">BETA v1.0</span>
-            </div>
-
-            <!-- Cabeçalho do Produto -->
-            <div class="flex items-center gap-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-robvox/10 border border-robvox/25">
-                <svg class="h-6 w-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M11 29V11H19.5C22.5 11 24.5 12.8 24.5 15.5C24.5 18 22.8 19.7 20.2 20L25 29" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M19 11C19 7.5 22.5 6 26 6C26 9.5 23.5 11 19 11Z" fill="#34D399"/>
-                  <path d="M29 15.5C30.3 17 30.3 21 29 22.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-                  <path d="M32.5 13C34.8 15.8 34.8 22.2 32.5 25" stroke="#34D399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-                </svg>
-              </div>
+        <!-- ABA 1: INÍCIO -->
+        <section id="view-inicio" class="spa-view active w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            <!-- Coluna Esquerda -->
+            <div class="lg:col-span-6 space-y-5">
               <div>
-                <h3 class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">RobVox</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Leitura Acadêmica &amp; Áudio TTS</p>
-              </div>
-            </div>
-
-            <!-- Descrição -->
-            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Leitor multiplataforma (Web &amp; Android) com <strong>Modo Leitura 3D</strong> fluido e narração inteligente em áudio (TTS) para estudo contínuo de artigos e livros sem fadiga visual.
-            </p>
-
-            <!-- Tags -->
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span class="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">Web App</span>
-              <span class="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">Android APK</span>
-              <span class="rounded-lg border border-robvox/25 bg-robvox/[0.08] px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Modo 3D</span>
-              <!-- Rede Sináptica em Canvas -->
-              <div class="flex items-center justify-between text-[10px] font-mono mb-1.5">
-                <span class="text-violet-400 font-semibold flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#A78BFA]"></span>
-                  Rede Sináptica • <span class="text-[#A78BFA]">#8B5CF6</span> / <span class="text-[#818CF8]">#4F46E5</span>
-                </span>
-                <span id="synapsePulseCounter" class="text-slate-400">Clique no canvas</span>
-              </div>
-
-              <div class="relative h-24 w-full overflow-hidden rounded-lg bg-obsidian-950 border border-[#4F46E5]/35 cursor-pointer" title="Clique para disparar um impulso sináptico">
-                <canvas id="synapseCanvas" class="block h-full w-full"></canvas>
-              </div>
-
-              <!-- Swatches do Esquema Neural do RobSynapse -->
-              <div class="mt-2.5 flex items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
-                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#8B5CF6]"></span>Neural #8B5CF6</span>
-                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#A78BFA]"></span>Lavanda #A78BFA</span>
-                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#4F46E5]"></span>Índigo #4F46E5</span>
-              </div>
-            </div>
-
-            <!-- Bloco de Responsabilidade Educacional & Clínica do RobSynapse -->
-            <div class="mt-3.5 rounded-2xl border border-amber-500/35 bg-gradient-to-br from-[#8B5CF6]/10 via-[#4F46E5]/10 to-amber-500/10 p-3">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                  <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                  Responsabilidade Educacional &amp; Clínica
-                </span>
-                <span class="font-mono text-[9px] text-violet-600 dark:text-violet-300">SÓ ESTUDO</span>
-              </div>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                O <strong>RobSynapse</strong> apoia o raciocínio neurofuncional e educacional. Não realiza diagnóstico, prescrição ou decisão clínica em pacientes reais.
-              </p>
-            </div>
-          </div>
-
-          <!-- Botões de Ação -->
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-col sm:flex-row gap-2.5">
-            <a data-link="robvoxWeb" href="#" target="_blank" rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-robvox px-3.5 py-2.5 text-xs font-semibold text-obsidian-950 hover:bg-robvox-light transition-colors">
-              <span>Abrir Web</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7M7 7h10v10"></path>
-              </svg>
-            </a>
-            <a data-link="robvoxApk" href="#" target="_blank" rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-robvox/40 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors">
-              <svg class="h-3.5 w-3.5 text-robvox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Baixar APK</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- ================= CARD 2: ROBSIM (#0EA5E9 CIANO CLÍNICO) ================= -->
-        <article id="card-robsim" class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/80 p-6 shadow-sm dark:shadow-none hover:border-robsim/50 transition-all duration-300">
-          <div class="pointer-events-none absolute -top-24 -right-24 h-52 w-52 rounded-full bg-robsim/10 blur-3xl group-hover:bg-robsim/15 transition-colors"></div>
-
-          <div>
-            <!-- Assinatura Casa Endossada -->
-            <div class="mb-4 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                <span class="h-1.5 w-1.5 rounded-full bg-robhub"></span>
-                Rob | Hub Ecosystem
-              </span>
-              <span class="rounded-full bg-robsim/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-300">SIMULADOR</span>
-            </div>
-
-            <!-- Cabeçalho do Produto -->
-            <div class="flex items-center gap-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-robsim/10 border border-robsim/25">
-                <svg class="h-6 w-6 text-robsim" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="5" y="7" width="30" height="22" rx="4" stroke="currentColor" stroke-width="2.2" opacity="0.85"/>
-                  <path d="M9 21H14L17 13L21 24L24.5 18H31" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M15 33H25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">RobSim</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Ventilação Mecânica &amp; UTI</p>
-              </div>
-            </div>
-
-            <!-- Descrição -->
-            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Simulador interativo de ventilação mecânica em terapia intensiva para treinamento acadêmico, análise de curvas respiratórias e raciocínio clínico beira-leito.
-            </p>
-
-            <!-- Seletor de 5 Perfis Clínicos + Monitor Canvas -->
-            <div class="mt-4">
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2" id="profileTabs">
-                <button type="button" data-profile="classico" class="profile-tab shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold bg-robsim/15 text-sky-700 dark:text-sky-300 border border-robsim/35 transition-all">UTI Clássico</button>
-                <button type="button" data-profile="brasil" class="profile-tab shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white transition-all">UTI Prático Brasil</button>
-                <button type="button" data-profile="pulmao" class="profile-tab shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white transition-all">Pulmão Visual</button>
-                <button type="button" data-profile="mecanica" class="profile-tab shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white transition-all">Mecânica Avançada</button>
-                <button type="button" data-profile="vni" class="profile-tab shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white transition-all">Transporte / VNI</button>
-              </div>
-
-              <!-- Monitor Canvas Dinâmico -->
-              <div class="mt-1 rounded-2xl border border-slate-200/90 dark:border-white/[0.07] bg-slate-950 p-3 text-slate-200">
-                <div class="flex items-center justify-between text-[10px] font-mono mb-1.5">
-                  <span id="simModeBadge" class="text-sky-400 font-semibold truncate">VCV • Pressão x Tempo</span>
-                  <div class="flex items-center gap-2.5 text-slate-400 shrink-0 ml-2">
-                    <span>PEEP <strong id="simPeep" class="text-teal-300">5</strong></span>
-                    <span>FiO₂ <strong id="simFio2" class="text-sky-300">40%</strong></span>
-                  </div>
-                </div>
-                <div class="relative h-16 w-full overflow-hidden rounded-lg bg-obsidian-950/90 border border-white/[0.05]">
-                  <canvas id="robsimCanvas" class="block h-full w-full"></canvas>
-                </div>
-                <p id="simProfileDesc" class="mt-2 text-[11px] text-slate-400 leading-snug line-clamp-2">
-                  Monitoração multiparamétrica padrão com curvas de pressão, fluxo e volume em tempo real.
+                <h1 id="heroTitle" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+                  ROB HUB
+                </h1>
+                <p id="heroSubtitle" class="mt-2 text-lg sm:text-xl font-normal text-slate-300">
+                  Ecossistema de Soluções Inteligentes
                 </p>
               </div>
-            </div>
-          </div>
 
-          <!-- Botões de Ação -->
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-col sm:flex-row gap-2.5">
-            <a data-link="robsimWeb" href="#" target="_blank" rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-robsim px-3.5 py-2.5 text-xs font-semibold text-obsidian-950 hover:bg-sky-400 transition-colors">
-              <span>Abrir RobSim</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7M7 7h10v10"></path>
-              </svg>
-            </a>
-            <button id="openGuideBtn" type="button"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-robsim/40 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors">
-              <svg class="h-3.5 w-3.5 text-robsim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-              </svg>
-              <span>Perfis &amp; Guia</span>
-            </button>
-          </div>
-        </article>
+              <!-- Card translúcido com borda esquerda ciano -->
+              <div class="glass-card rounded-xl p-5 border-l-[3px] border-l-cyan-400">
+                <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                  Núcleo central que conecta ferramentas digitais independentes em uma arquitetura modular e escalável. Do áudio e leitura assistida à simulação e inteligência aplicada, tudo sob a mesma identidade.
+                </p>
+              </div>
 
-        <!-- ================= CARD 3: ROBSYNAPSE (#8B5CF6 VIOLETA NEURAL) ================= -->
-        <article id="card-robsynapse" class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/80 p-6 shadow-sm dark:shadow-none hover:border-robsynapse/50 transition-all duration-300">
-          <div class="pointer-events-none absolute -top-24 -right-24 h-52 w-52 rounded-full bg-robsynapse/15 blur-3xl group-hover:bg-robsynapse/20 transition-colors"></div>
+              <!-- Botões principais -->
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="button" onclick="switchView('ecossistema')" class="btn-cyan px-6 py-2.5 rounded-lg text-sm cursor-pointer shadow-lg shadow-cyan-500/20">
+                  Explorar Módulos
+                </button>
+                <button type="button" onclick="switchView('governanca')" class="px-6 py-2.5 rounded-lg text-sm font-semibold text-white bg-slate-900/60 hover:bg-slate-800 border border-slate-600/80 hover:border-cyan-400/50 transition-colors cursor-pointer">
+                  Ver Governança
+                </button>
+              </div>
 
-          <div>
-            <!-- Assinatura Casa Endossada + Selo pulsante -->
-            <div class="mb-4 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                <span class="h-1.5 w-1.5 rounded-full bg-robhub"></span>
-                Rob | Hub Ecosystem
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-robsynapse/35 bg-robsynapse/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-violet-700 dark:text-violet-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-violet-400 animate-pulse"></span>
-                Em construção
-              </span>
+              <!-- Card inferior com checklist operacional -->
+              <div id="heroChecklist" class="glass-card rounded-xl p-5 space-y-2.5"></div>
             </div>
 
-            <!-- Cabeçalho do Produto -->
-            <div class="flex items-center gap-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-robsynapse/10 border border-robsynapse/30">
-                <svg class="h-6 w-6 text-robsynapse" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="20" cy="20" r="4" fill="#8B5CF6"/>
-                  <circle cx="10" cy="12" r="2.5" stroke="#A78BFA" stroke-width="2"/>
-                  <circle cx="30" cy="12" r="2.5" stroke="#A78BFA" stroke-width="2"/>
-                  <circle cx="10" cy="28" r="2.5" stroke="#A78BFA" stroke-width="2"/>
-                  <circle cx="30" cy="28" r="2.5" stroke="#A78BFA" stroke-width="2"/>
-                  <path d="M12.2 13.6L17 17.5M27.8 13.6L23 17.5M12.2 26.4L17 22.5M27.8 26.4L23 22.5" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"/>
-                </svg>
+            <!-- Coluna Direita: Badge + 3 Cartões Empilhados -->
+            <div class="lg:col-span-6 space-y-3.5">
+              <div class="flex justify-end">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Sistema Ativo
+                </span>
+              </div>
+
+              <div id="homeModulesList" class="space-y-3.5"></div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ABA 2: ECOSSISTEMA -->
+        <section id="view-ecossistema" class="spa-view w-full">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Portfólio Modular</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Ecossistema ROB HUB</h2>
+            </div>
+            <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="xl:hidden mb-5">
+            <input
+              id="ecoSearch"
+              type="search"
+              placeholder="Filtrar módulos por nome ou descrição..."
+              oninput="handleSearchInput(this.value)"
+              class="w-full sm:w-80 px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+
+          <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div id="ecosystemEmpty" class="hidden glass-card rounded-2xl p-8 text-center text-sm text-slate-400 mt-4">
+            Nenhum módulo encontrado para o filtro atual.
+          </div>
+        </section>
+
+        <!-- ABA 3: GOVERNANÇA -->
+        <section id="view-governanca" class="spa-view w-full">
+          <div class="mb-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-violet-400">Transparência &amp; Conformidade</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Governança e Diretrizes</h2>
+          </div>
+
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div id="govTabs" class="flex flex-wrap gap-2 p-2.5 border-b border-slate-800/80 bg-slate-900/60" role="tablist" aria-label="Documentos de Governança"></div>
+            <div id="govContent" class="p-6 sm:p-7"></div>
+          </div>
+        </section>
+
+        <!-- ABA 4: CONFIGURAÇÕES -->
+        <section id="view-configuracoes" class="spa-view w-full">
+          <div class="mb-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Painel Local</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Configurações do Hub</h2>
+            <p class="text-sm text-slate-400 mt-1">
+              Gerencie os links dos módulos, e-mail oficial de suporte e preferências salvas no seu navegador (<code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">localStorage</code>).
+            </p>
+          </div>
+
+          <form id="settingsForm" onsubmit="saveSettings(event)" class="glass-card rounded-2xl p-6 max-w-3xl space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inputRobvox" class="block text-xs font-medium text-slate-300 mb-1.5">URL do RobVox</label>
+                <input id="inputRobvox" type="url" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-400" />
               </div>
               <div>
-                <h3 class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">RobSynapse</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">IA &amp; Raciocínio Neurofuncional</p>
+                <label for="inputRobsim" class="block text-xs font-medium text-slate-300 mb-1.5">URL do RobSim</label>
+                <input id="inputRobsim" type="url" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label for="inputRobsynapse" class="block text-xs font-medium text-slate-300 mb-1.5">URL do RobSynapse</label>
+                <input id="inputRobsynapse" type="url" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label for="inputEmail" class="block text-xs font-medium text-slate-300 mb-1.5">E-mail de Suporte</label>
+                <div class="flex items-center gap-2">
+                  <input id="inputEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                  <button type="button" onclick="copySupportEmail()" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-cyan-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors shrink-0 cursor-pointer">
+                    Copiar
+                  </button>
+                  <a id="openSupportEmailLink" href="mailto:robhubsuporte@gmail.com" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors shrink-0">
+                    Abrir
+                  </a>
+                </div>
               </div>
             </div>
 
-            <!-- Descrição -->
-            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Módulo cognitivo do ecossistema focado em <strong>raciocínio clínico assistido</strong>, correlações neurofuncionais e apoio inteligente à tomada de decisão educacional.
-            </p>
-
-            <!-- Tags -->
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span class="rounded-lg border border-robsynapse/25 bg-robsynapse/[0.08] px-2 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300">IA Clínica</span>
-              <span class="rounded-lg border border-robsynapse/25 bg-robsynapse/[0.08] px-2 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300">Neurofuncional</span>
-              <span class="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">Lab Preview</span>
+            <!-- Toggle de Alto Contraste -->
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div>
+                <div class="text-sm font-semibold text-white">Alto Contraste</div>
+                <div class="text-xs text-slate-400">Aumenta a legibilidade e o destaque das bordas na tela.</div>
+              </div>
+              <button
+                type="button"
+                id="contrastToggleBtn"
+                onclick="toggleContrast()"
+                class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors cursor-pointer"
+              >
+                Ativar
+              </button>
             </div>
 
-            <!-- MINI PREVIEW INTERATIVO: Rede Sináptica em Canvas -->
-            <div class="mt-5 rounded-2xl border border-robsynapse/25 bg-slate-950 p-3 text-slate-200">
-              <div class="flex items-center justify-between text-[10px] font-mono mb-1.5">
-                <span class="text-violet-400 font-semibold flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-violet-400"></span>
-                  Rede Sináptica • Ativa
-                </span>
-                <span id="synapsePulseCounter" class="text-slate-400">Clique no canvas</span>
-              </div>
-
-              <div class="relative h-24 w-full overflow-hidden rounded-lg bg-obsidian-950 border border-white/[0.06] cursor-pointer" title="Clique para disparar um impulso sináptico">
-                <canvas id="synapseCanvas" class="block h-full w-full"></canvas>
-              </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="resetSettings()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+                Restaurar Padrões
+              </button>
+              <button type="submit" class="btn-cyan px-6 py-2.5 rounded-xl text-sm cursor-pointer">
+                Salvar Alterações
+              </button>
             </div>
-          </div>
-
-          <!-- Botões de Ação -->
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-col sm:flex-row gap-2.5">
-            <button id="fireSynapseBtn" type="button"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-robsynapse px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-robsynapse-light active:scale-[0.98] transition-all shadow-md shadow-robsynapse/20">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>Disparar Sinapse</span>
-            </button>
-            <a data-link="robsynapseWeb" href="#" target="_blank" rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-robsynapse/35 bg-robsynapse/10 px-3.5 py-2.5 text-xs font-semibold text-violet-700 dark:text-violet-300 hover:bg-robsynapse/20 transition-colors">
-              <span>Acessar Lab</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7M7 7h10v10"></path>
-              </svg>
-            </a>
-          </div>
-        </article>
+          </form>
+        </section>
 
       </div>
+    </main>
 
-      <!-- 4º Slot Horizontal de Expansão: Arquitetura Preparada para o Futuro -->
-      <div class="mt-6 rounded-3xl border border-dashed border-slate-300 dark:border-white/15 bg-white/60 dark:bg-obsidian-900/40 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-robexpand/10 border border-robexpand/30 text-robexpand">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="16"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Roadmap &amp; Expansão</span>
-              <span class="text-slate-300 dark:text-slate-700">•</span>
-              <span class="font-mono text-[10px] text-slate-400">Slot Modular 04+</span>
-            </div>
-            <h3 class="mt-0.5 font-display text-base font-bold text-slate-900 dark:text-white">Próximas Soluções Educacionais &amp; Clínicas</h3>
-            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              Arquitetura escalável preparada para novos módulos de avaliação acadêmica, anatomia interativa e gestão de ensino em saúde.
-            </p>
-          </div>
-        </div>
-        <a href="#suporte" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 transition-colors">
-          <span>Sugerir Módulo</span>
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7"></path>
-          </svg>
+    <!-- 3. RODAPÉ (FOOTER) COMPACTO FIXO NA BASE -->
+    <footer class="shrink-0 h-11 glass-bar border-t px-4 flex items-center justify-center text-[11px] sm:text-xs text-slate-400 text-center">
+      <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+        <span>© 2026 ROB HUB</span>
+        <span>•</span>
+        <span>Ecossistema de Soluções Inteligentes</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline">Suporte: <a id="footerSupportEmail" href="mailto:robhubsuporte@gmail.com" class="text-cyan-300 hover:text-cyan-200 transition-colors">robhubsuporte@gmail.com</a></span>
+        <span class="hidden sm:inline">•</span>
+        <button type="button" onclick="openGovernanceTab('lgpd')" class="hidden sm:inline hover:text-cyan-300 transition-colors cursor-pointer">
+          Governança &amp; LGPD
+        </button>
+        <span class="hidden sm:inline">•</span>
+        <button type="button" onclick="openGovernanceTab('termos')" class="hidden sm:inline hover:text-cyan-300 transition-colors cursor-pointer">
+          Termos de Uso
+        </button>
+        <span>•</span>
+        <span id="footerVersion" class="text-slate-300 font-medium">v1.3.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL DE DETALHES DO MÓDULO -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-6 sm:p-7 relative border border-slate-700/80 shadow-2xl">
+      <button type="button" onclick="closeModal()" aria-label="Fechar modal" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modalTag" class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3"></div>
+      <h3 id="modalTitle" class="text-2xl font-bold text-white"></h3>
+      <p id="modalDesc" class="mt-2.5 text-sm text-slate-300 leading-relaxed"></p>
+
+      <div class="mt-5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Destaques</h4>
+        <ul id="modalSpecs" class="space-y-2 text-sm text-slate-200"></ul>
+      </div>
+
+      <div class="mt-5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-400">
+        Endereço configurado:
+        <span id="modalUrl" class="block mt-1 font-mono text-cyan-400 break-all"></span>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+        <div class="text-xs text-slate-400">
+          Dúvidas?
+          <a id="modalSupportLink" href="mailto:robhubsuporte@gmail.com" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800/80">
+        <button type="button" onclick="closeModal(); switchView('configuracoes');" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+          Editar URL
+        </button>
+        <a id="modalLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyan px-5 py-2 rounded-xl text-sm inline-flex items-center gap-1.5">
+          Acessar Módulo
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
-    </section>
 
-    <!-- =====================================================================
-         4. SEÇÃO DE MANIFESTO & PILARES TECNOLÓGICOS DO ESTÚDIO
-    ====================================================================== -->
-    <section id="manifesto" class="py-10 sm:py-14 border-t border-slate-200/70 dark:border-white/[0.06]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Coluna Esquerda: Manifesto -->
-        <div class="lg:col-span-5">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-robhub">Manifesto do Estúdio</span>
-          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Tecnologia educacional construída para durar, ensinar e escalar.
-          </h2>
-          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Acreditamos que ferramentas digitais para ensino e saúde devem eliminar barreiras técnicas, respeitar a evidência científica e oferecer interfaces tão claras quanto um bom raciocínio clínico.
-          </p>
-          <div class="mt-6 rounded-2xl border border-robhub/20 bg-robhub/[0.06] p-4">
-            <p class="font-mono text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              &ldquo;Cada solução do ecossistema <strong class="text-robhub">Rob | Hub</strong> nasce de uma necessidade real de sala de aula, laboratório ou terapia intensiva.&rdquo;
-            </p>
-          </div>
-        </div>
-
-        <!-- Coluna Direita: 3 Pilares Tecnológicos -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/70 p-5 flex gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-robhub/10 text-robhub font-mono text-sm font-bold">01</div>
-            <div>
-              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Design Centrado no Aprendizado</h3>
-              <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Hierarquia visual limpa, tipografia de alta legibilidade e interatividade direta para reduzir a carga cognitiva extrínseca durante o estudo e a simulação.
-              </p>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/70 p-5 flex gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-robsim/10 text-robsim font-mono text-sm font-bold">02</div>
-            <div>
-              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Validação &amp; Evidência</h3>
-              <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Curvas ventilatórias, parâmetros fisiológicos e fluxos de raciocínio desenvolvidos com rigor técnico e testados continuamente com estudantes e profissionais.
-              </p>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/70 p-5 flex gap-4">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-robvox/10 text-robvox font-mono text-sm font-bold">03</div>
-            <div>
-              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Arquitetura Leve e Acessível</h3>
-              <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Aplicações rápidas, responsivas e otimizadas para funcionar bem tanto em estações de trabalho quanto em smartphones e redes móveis.
-              </p>
-            </div>
-          </div>
-
-          <!-- Governança & Responsabilidade do Ecossistema (Destaque RobSynapse) -->
-          <div id="responsabilidade-sinapse" class="rounded-2xl border border-[#8B5CF6]/35 bg-gradient-to-r from-[#4F46E5]/10 via-[#8B5CF6]/10 to-amber-500/10 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                Governança &amp; Responsabilidade • RobSynapse
-              </span>
-              <div class="flex items-center gap-1.5 font-mono text-[10px]">
-                <span class="rounded-md bg-[#8B5CF6]/20 px-2 py-0.5 text-violet-700 dark:text-violet-200">#8B5CF6</span>
-                <span class="rounded-md bg-[#A78BFA]/20 px-2 py-0.5 text-violet-700 dark:text-violet-200">#A78BFA</span>
-                <span class="rounded-md bg-[#4F46E5]/20 px-2 py-0.5 text-indigo-700 dark:text-indigo-200">#4F46E5</span>
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              A paleta neural/cognitiva do <strong>RobSynapse</strong> combina <strong>Violeta Neural (#8B5CF6)</strong>, <strong>Lavanda Sináptica (#A78BFA)</strong> e <strong>Índigo Profundo (#4F46E5)</strong>, associada ao alerta âmbar de governança para reforçar que modelos cognitivos e neurofuncionais são estritamente educacionais — nunca substituindo avaliação médica presencial, julgamento clínico ou protocolos assistenciais em pacientes reais.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
-              <button type="button" onclick="openLegalModal('terms')" class="text-robhub hover:underline">Termos de Uso</button>
-              <button type="button" onclick="openLegalModal('privacy')" class="text-robhub hover:underline">Política de Privacidade (LGPD)</button>
-              <button type="button" onclick="openLegalModal('disclaimer')" class="text-amber-600 dark:text-amber-400 hover:underline">Aviso Legal &amp; Responsabilidade</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         5. SEÇÃO DE BRAND SYSTEM & IDENTIDADE VISUAL INTERATIVA
-<!-- ... existing ... -->
-        <!-- Token 4: RobSynapse -->
-        <button type="button" data-hex="#8B5CF6" data-name="RobSynapse (Violeta Neural)"
-          class="brand-swatch group text-left rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-obsidian-900/80 p-3.5 hover:border-robsynapse/60 transition-all">
-          <div class="h-16 w-full rounded-xl bg-gradient-to-br from-[#4F46E5] via-[#8B5CF6] to-[#A78BFA] shadow-inner flex items-end justify-between p-2.5">
-            <span class="rounded-md bg-black/25 backdrop-blur-sm px-2 py-0.5 font-mono text-[10px] font-semibold text-white">IA &amp; NEURAL</span>
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity rounded-md bg-white/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-900">COPIAR</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between">
-            <div>
-              <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white">RobSynapse</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Violeta #8B5CF6 • Índigo #4F46E5</p>
-            </div>
-            <span class="font-mono text-xs font-semibold text-robsynapse">#8B5CF6</span>
-          </div>
-        </button>
-
-        <!-- Token 5: Expansão -->
-<!-- ... existing ... -->
-      <!-- Aviso Educacional & Clínico no Rodapé -->
-      <div class="mx-auto mt-6 max-w-7xl rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-        <strong class="font-semibold text-amber-700 dark:text-amber-300">Aviso Educacional &amp; Clínico:</strong> O <strong>RobSim</strong> e o <strong>RobSynapse</strong> possuem finalidade exclusivamente educacional, acadêmica e de simulação. Não são dispositivos médicos registrados para diagnóstico ou terapia e não devem ser utilizados para tomada de decisão clínica em pacientes reais.
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       MODAL DE CONFIGURAÇÃO RÁPIDA DE LINKS (localStorage)
-<!-- ... existing ... -->
-  <!-- =====================================================================
-       MODAL DOCUMENTOS LEGAIS (TERMOS, LGPD & AVISO LEGAL)
-  ====================================================================== -->
-  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900 p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
-        <div>
-          <span id="legalModalBadge" class="font-mono text-[10px] font-semibold uppercase tracking-wider text-robhub">Governança Rob | Hub</span>
-          <h3 id="legalModalTitle" class="font-display text-lg font-bold text-slate-900 dark:text-white">Documento Legal</h3>
-        </div>
-        <button id="closeLegalBtn" type="button" aria-label="Fechar documento legal"
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-700 dark:hover:text-white transition-colors">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div id="legalModalContent" class="my-4 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pr-1"></div>
-      <div class="pt-3 border-t border-slate-200 dark:border-white/10 flex justify-end">
-        <button id="legalConfirmBtn" type="button" class="rounded-xl bg-robhub px-4 py-2 text-xs font-semibold text-white hover:bg-robhub-dark transition-colors">
-          Fechar
-        </button>
+      <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 text-center">
+        Precisa de ajuda com este módulo? Fale com <a id="modalSupportEmail" href="mailto:robhubsuporte@gmail.com" class="text-cyan-300 hover:text-cyan-200">robhubsuporte@gmail.com</a>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       TOAST NOTIFICATION
-<!-- ... existing ... -->
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-            if (dist < 105) {
-              const alpha = (1 - dist / 105) * 0.34;
-              ctx.strokeStyle = `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1.1;
-              ctx.beginPath();
-              ctx.moveTo(nodes[i].x, nodes[i].y);
-              ctx.lineTo(nodes[j].x, nodes[j].y);
-              ctx.stroke();
-            }
+  <!-- NOTIFICAÇÃO TOAST -->
+  <div id="toast" class="hidden fixed bottom-14 right-4 sm:right-6 z-50 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md"></div>
+
+  <!-- SCRIPT ÚNICO E ENCAPSULADO -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================
+         HUB_DATA — EDITE AQUI TEXTOS, LOGO, E-MAIL, TAGS E LINKS
+         REGRA CRÍTICA: NÃO ALTERAR LOGO_PATH ("assets/RobHub_2.jpeg")
+         ========================================================== */
+      const HUB_DATA = {
+        LOGO_PATH: 'assets/RobHub_2.jpeg',
+        version: 'v1.3.1',
+        storageKey: 'rob_hub_config_v5',
+        contrastKey: 'rob_hub_contrast_v4',
+        hero: {
+          title: 'ROB HUB',
+          subtitle: 'Ecossistema de Soluções Inteligentes',
+          description: 'Núcleo central que conecta ferramentas digitais independentes em uma arquitetura modular e escalável. Do áudio e leitura assistida à simulação e inteligência aplicada, tudo sob a mesma identidade.',
+          checklist: [
+            'Sistema Operacional Online',
+            'Conexão Segura SSL',
+            'Suporte: robhubsuporte@gmail.com'
+          ]
+        },
+        defaults: {
+          robvox: 'https://robvox.vercel.app',
+          robsim: 'https://robsim.vercel.app',
+          robsynapse: 'https://robsynapse.robhub.app',
+          supportEmail: 'robhubsuporte@gmail.com'
+        },
+        categories: ['Todos', 'Voz & Acessibilidade', 'Simulação', 'Inteligência & IA'],
+        projects: [
+          {
+            id: 'robvox',
+            name: 'RobVox',
+            shortDesc: 'Leitor e narrador inteligente de PDFs e documentos em áudio.',
+            fullDesc: 'Solução voltada à leitura inteligente de PDFs e documentos técnicos com síntese de voz (TTS), oferecendo acessibilidade, fluidez e produtividade.',
+            tag: 'Voz & Acessibilidade',
+            status: 'Ativo',
+            iconBg: 'bg-sky-500/15 border-sky-400/30 text-sky-400',
+            tagClass: 'bg-sky-500/15 text-sky-300 border border-sky-400/30',
+            dotClass: 'bg-sky-400',
+            iconSvg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>',
+            specs: [
+              'Leitura otimizada de documentos PDF em áudio.',
+              'Síntese de voz (TTS) com foco em acessibilidade.',
+              'Pronto para fluxos educacionais, corporativos e pessoais.'
+            ]
+          },
+          {
+            id: 'robsim',
+            name: 'RobSim',
+            shortDesc: 'Simulador clínico e de comportamento robótico em tempo real.',
+            fullDesc: 'Ambiente interativo de simulação voltado à compreensão de parâmetros, cenários clínicos e comportamento robótico em tempo real.',
+            tag: 'Simulação',
+            status: 'Ativo',
+            iconBg: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-400',
+            tagClass: 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30',
+            dotClass: 'bg-cyan-400',
+            iconSvg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>',
+            specs: [
+              'Simulação interativa de cenários e parâmetros em tempo real.',
+              'Interface focada em treinamento e visualização clara.',
+              'Escopo seguro voltado à capacitação técnica e acadêmica.'
+            ]
+          },
+          {
+            id: 'robsynapse',
+            name: 'RobSynapse',
+            shortDesc: 'Rede de sinapses neurais e gerenciamento de dados.',
+            fullDesc: 'Módulo central de inteligência aplicada para estruturação de dados, conexões neurais e fluxos interativos de análise.',
+            tag: 'Inteligência & IA',
+            status: 'Beta',
+            iconBg: 'bg-violet-500/15 border-violet-400/30 text-violet-400',
+            tagClass: 'bg-violet-500/15 text-violet-300 border border-violet-400/30',
+            dotClass: 'bg-violet-400',
+            iconSvg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="12" cy="12" r="2"></circle><line x1="12" y1="7" x2="12" y2="10"></line><line x1="12" y1="14" x2="12" y2="17"></line><line x1="7" y1="12" x2="10" y2="12"></line><line x1="14" y1="12" x2="17" y2="12"></line></svg>',
+            specs: [
+              'Gerenciamento modular de fluxos e dados inteligentes.',
+              'Integração com os demais módulos do ecossistema ROB HUB.',
+              'Em evolução contínua com novos recursos.'
+            ]
+          }
+        ],
+        governance: [
+          {
+            id: 'aviso',
+            label: 'Aviso Educacional & Clínico',
+            title: 'Aviso Educacional & Clínico',
+            highlight: 'As ferramentas de simulação e análise do ROB HUB destinam-se ao apoio educacional, treinamento técnico e demonstração tecnológica.',
+            paragraphs: [
+              'Nenhum módulo substitui julgamento profissional, avaliação médica ou protocolos assistenciais vigentes.',
+              'O RobVox atua como ferramenta de leitura e acessibilidade documental, sendo o conteúdo processado de responsabilidade do usuário.'
+            ],
+            showContact: false
+          },
+          {
+            id: 'termos',
+            label: 'Termos de Uso (EULA)',
+            title: 'Termos de Uso (EULA)',
+            highlight: 'Ao utilizar o ROB HUB, o usuário concorda em acessar as soluções de forma responsável e respeitar a propriedade intelectual do ecossistema.',
+            paragraphs: [
+              'Todo o design, identidade visual, marca ROB HUB e estrutura modular pertencem ao ecossistema.',
+              'Módulos marcados como Beta podem passar por melhorias contínuas de desempenho, interface e funcionalidades.',
+              'Dúvidas ou solicitações podem ser enviadas para o e-mail oficial: robhubsuporte@gmail.com.'
+            ]
+          },
+          {
+            id: 'lgpd',
+            label: 'Privacidade & LGPD',
+            title: 'Privacidade & LGPD',
+            highlight: 'Este portal opera em arquitetura local-first, seguindo os princípios da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).',
+            paragraphs: [
+              'Configurações personalizadas (URLs, e-mail de suporte e Alto Contraste) ficam armazenadas apenas localmente no navegador via localStorage.',
+              'Não insira dados pessoais sensíveis ou prontuários reais em módulos de demonstração e simulação.',
+              'Canal de contato e privacidade: robhubsuporte@gmail.com.'
+            ]
+          }
+        ]
+      };
+
+      /* ESTADO LOCAL */
+      let activeCategory = 'Todos';
+      let searchQuery = '';
+      let activeGovId = HUB_DATA.governance[0].id;
+
+      function getConfig() {
+        try {
+          const saved = localStorage.getItem(HUB_DATA.storageKey);
+          return saved ? { ...HUB_DATA.defaults, ...JSON.parse(saved) } : { ...HUB_DATA.defaults };
+        } catch (err) {
+          return { ...HUB_DATA.defaults };
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      /* Renderiza a seção Início com dados do HUB_DATA */
+      function renderHero() {
+        const titleEl = document.getElementById('heroTitle');
+        const subEl = document.getElementById('heroSubtitle');
+        const descEl = document.getElementById('heroDesc');
+        const checklistEl = document.getElementById('heroChecklist');
+
+        if (titleEl) titleEl.textContent = HUB_DATA.hero.title;
+        if (subEl) subEl.textContent = HUB_DATA.hero.subtitle;
+        if (descEl) descEl.textContent = HUB_DATA.hero.description;
+
+        if (checklistEl) {
+          checklistEl.innerHTML = '';
+          HUB_DATA.hero.checklist.forEach(function (item) {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2.5 text-sm text-slate-200';
+            row.innerHTML = '<span class="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>' + item + '</span>';
+            checklistEl.appendChild(row);
+          });
+        }
+      }
+
+      function bindCardSpotlight(card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      }
+
+      function renderHomeModules() {
+        const container = document.getElementById('homeModulesList');
+        if (!container) return;
+        container.innerHTML = '';
+
+        HUB_DATA.projects.forEach(function (proj, index) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'w-full text-left glass-card glass-card-interactive card-stagger rounded-2xl p-5 flex items-start gap-4 cursor-pointer group';
+          card.style.animationDelay = (index * 90) + 'ms';
+          card.onclick = function () { openModal(proj.id); };
+          bindCardSpotlight(card);
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'module-icon-box w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ' + proj.iconBg;
+          iconWrap.innerHTML = proj.iconSvg;
+
+          const body = document.createElement('div');
+          body.className = 'min-w-0 flex-1';
+
+          const h3 = document.createElement('h3');
+          h3.className = 'text-lg font-bold text-white group-hover:text-cyan-300 transition-colors';
+          h3.textContent = proj.name;
+
+          const desc = document.createElement('p');
+          desc.className = 'mt-1 text-sm text-slate-300 leading-snug';
+          desc.textContent = proj.shortDesc;
+
+          const tag = document.createElement('span');
+          tag.className = 'inline-block mt-3 px-2.5 py-1 rounded-full text-[11px] font-medium ' + proj.tagClass;
+          tag.textContent = proj.tag;
+
+          body.appendChild(h3);
+          body.appendChild(desc);
+          body.appendChild(tag);
+
+          card.appendChild(iconWrap);
+          card.appendChild(body);
+          container.appendChild(card);
+        });
+      }
+
+      function renderCategoryFilters() {
+        const wrap = document.getElementById('categoryFilters');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+
+        HUB_DATA.categories.forEach(function (cat) {
+          const isActive = cat === activeCategory;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/80 text-slate-400 hover:text-white border border-slate-700/70 cursor-pointer';
+          btn.textContent = cat;
+          btn.onclick = function () {
+            activeCategory = cat;
+            renderCategoryFilters();
+            renderEcosystemGrid();
+          };
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEcosystemGrid() {
+        const grid = document.getElementById('ecosystemGrid');
+        const empty = document.getElementById('ecosystemEmpty');
+        if (!grid || !empty) return;
+        grid.innerHTML = '';
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = HUB_DATA.projects.filter(function (proj) {
+          const matchCat = activeCategory === 'Todos' || proj.tag === activeCategory;
+          const matchText = !q || proj.name.toLowerCase().includes(q) || proj.shortDesc.toLowerCase().includes(q) || proj.tag.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
+
+        empty.classList.toggle('hidden', filtered.length > 0);
+
+        filtered.forEach(function (proj, index) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'text-left glass-card glass-card-interactive card-stagger rounded-2xl p-6 flex flex-col h-full cursor-pointer group';
+          card.style.animationDelay = (index * 80) + 'ms';
+          card.onclick = function () { openModal(proj.id); };
+          bindCardSpotlight(card);
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2 mb-4';
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'module-icon-box w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ' + proj.iconBg;
+          iconWrap.innerHTML = proj.iconSvg;
+
+          const status = document.createElement('span');
+          status.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + proj.tagClass;
+          status.textContent = proj.status;
+
+          top.appendChild(iconWrap);
+          top.appendChild(status);
+
+          const h3 = document.createElement('h3');
+          h3.className = 'text-xl font-bold text-white group-hover:text-cyan-300 transition-colors';
+          h3.textContent = proj.name;
+
+          const p = document.createElement('p');
+          p.className = 'mt-2 text-sm text-slate-300 leading-relaxed flex-grow';
+          p.textContent = proj.shortDesc;
+
+          const footer = document.createElement('div');
+          footer.className = 'mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400';
+          footer.innerHTML = '<span>' + proj.tag + '</span><span>Ver detalhes →</span>';
+
+          card.appendChild(top);
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(footer);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderGovernance() {
+        const tabsEl = document.getElementById('govTabs');
+        const contentEl = document.getElementById('govContent');
+        if (!tabsEl || !contentEl) return;
+        const cfg = getConfig();
+        const email = cfg.supportEmail || HUB_DATA.defaults.supportEmail;
+
+        tabsEl.innerHTML = '';
+        HUB_DATA.governance.forEach(function (doc) {
+          const isActive = doc.id === activeGovId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = isActive
+            ? 'flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 transition-all cursor-pointer'
+            : 'flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent transition-all cursor-pointer';
+          btn.textContent = doc.label;
+          btn.onclick = function () {
+            activeGovId = doc.id;
+            renderGovernance();
+          };
+          tabsEl.appendChild(btn);
+        });
+
+        const current = HUB_DATA.governance.find(function (d) { return d.id === activeGovId; });
+        contentEl.innerHTML = '';
+        if (!current) return;
+
+        const article = document.createElement('article');
+        article.className = 'space-y-4';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'text-xl font-bold text-white';
+        h3.textContent = current.title;
+
+        const highlight = document.createElement('p');
+        highlight.className = 'p-4 rounded-xl bg-slate-900/80 border border-cyan-500/25 text-sm font-medium text-cyan-100 leading-relaxed';
+        highlight.textContent = current.highlight;
+
+        article.appendChild(h3);
+        article.appendChild(highlight);
+
+        current.paragraphs.forEach(function (text) {
+          const p = document.createElement('p');
+          p.className = 'text-sm text-slate-300 leading-relaxed';
+          const cfgEmail = getConfig().supportEmail || 'robhubsuporte@gmail.com';
+          if (text.includes('robhubsuporte@gmail.com')) {
+            const safeEmail = cfgEmail.replace(/[<>&"]/g, '');
+            p.innerHTML = text.replace(
+              'robhubsuporte@gmail.com',
+              '<a href="mailto:' + safeEmail + '" class="text-cyan-300 hover:text-cyan-200 underline decoration-cyan-500/40 underline-offset-2">' + safeEmail + '</a>'
+            );
+          } else {
+            p.textContent = text;
+          }
+          article.appendChild(p);
+        });
+
+        contentEl.appendChild(article);
+      }
+
+      function syncSettingsUI() {
+        const cfg = getConfig();
+        const setVal = function (id, val) {
+          const el = document.getElementById(id);
+          if (el) el.value = val || '';
+        };
+        setVal('inputRobvox', cfg.robvox);
+        setVal('inputRobsim', cfg.robsim);
+        setVal('inputRobsynapse', cfg.robsynapse);
+        setVal('inputEmail', cfg.supportEmail);
+
+        const mailtoHref = 'mailto:' + (cfg.supportEmail || HUB_DATA.defaults.supportEmail);
+        const openLink = document.getElementById('openSupportEmailLink');
+        if (openLink) openLink.href = mailtoHref;
+
+        const footerEmail = document.getElementById('footerSupportEmail');
+        if (footerEmail) {
+          footerEmail.href = mailtoHref;
+          footerEmail.textContent = cfg.supportEmail || HUB_DATA.defaults.supportEmail;
+        }
+
+        const modalEmail = document.getElementById('modalSupportEmail');
+        if (modalEmail) {
+          modalEmail.href = mailtoHref;
+          modalEmail.textContent = cfg.supportEmail || HUB_DATA.defaults.supportEmail;
+        }
+
+        const footerVersion = document.getElementById('footerVersion');
+        if (footerVersion) footerVersion.textContent = HUB_DATA.version;
+
+        const btn = document.getElementById('contrastToggleBtn');
+        if (btn) {
+          const isHigh = document.body.classList.contains('high-contrast');
+          btn.textContent = isHigh ? 'Desativar' : 'Ativar';
+        }
+
+        const brandImg = document.getElementById('brandLogoImg');
+        if (brandImg && HUB_DATA.LOGO_PATH) {
+          brandImg.src = HUB_DATA.LOGO_PATH;
+        }
+      }
+
+      window.copySupportEmail = function () {
+        const cfg = getConfig();
+        const email = cfg.supportEmail || HUB_DATA.defaults.supportEmail;
+        const input = document.getElementById('inputEmail');
+        if (input) {
+          input.select();
+          input.setSelectionRange(0, 99999);
+          try {
+            document.execCommand('copy');
+            showToast('E-mail copiado: ' + email);
+          } catch (err) {
+            showToast('Copie manualmente: ' + email);
+          }
+          window.getSelection().removeAllRanges();
+        }
+      };
+
+      /* FUNÇÕES GLOBAIS */
+      window.switchView = function (viewId) {
+        document.querySelectorAll('.spa-view').forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'view-' + viewId);
+        });
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === viewId);
+        });
+        document.querySelectorAll('[data-nav-mobile]').forEach(function (btn) {
+          const active = btn.getAttribute('data-nav-mobile') === viewId;
+          btn.className = active
+            ? 'px-3 py-2 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-center cursor-pointer'
+            : 'px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900/70 border border-slate-800 text-center cursor-pointer';
+        });
+        const main = document.querySelector('main');
+        if (main) main.scrollTop = 0;
+      };
+
+      window.openGovernanceTab = function (tabId) {
+        activeGovId = tabId;
+        renderGovernance();
+        window.switchView('governanca');
+      };
+
+      window.handleSearchInput = function (value) {
+        searchQuery = value || '';
+        const hInput = document.getElementById('headerSearch');
+        const eInput = document.getElementById('ecoSearch');
+        if (hInput && hInput.value !== searchQuery) hInput.value = searchQuery;
+        if (eInput && eInput.value !== searchQuery) eInput.value = searchQuery;
+
+        const ecoView = document.getElementById('view-ecossistema');
+        if (searchQuery.trim() && ecoView && !ecoView.classList.contains('active')) {
+          window.switchView('ecossistema');
+        }
+        renderEcosystemGrid();
+      };
+
+      window.toggleMobileMenu = function (forceState) {
+        const menu = document.getElementById('mobileMenu');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (!menu || !btn) return;
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !shouldOpen);
+        btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      };
+
+      window.toggleContrast = function () {
+        const active = document.body.classList.toggle('high-contrast');
+        try {
+          localStorage.setItem(HUB_DATA.contrastKey, active ? '1' : '0');
+        } catch (err) {
+          // Ignora
+        }
+        syncSettingsUI();
+        showToast(active ? 'Modo Alto Contraste ativado.' : 'Modo Alto Contraste desativado.');
+      };
+
+      window.copySupportEmail = function () {
+        const emailInput = document.getElementById('inputEmail');
+        const email = (emailInput && emailInput.value.trim()) ? emailInput.value.trim() : HUB_DATA.defaults.supportEmail;
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('E-mail copiado: ' + email);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(temp);
+      };
+
+      window.openModal = function (projectId) {
+        const proj = HUB_DATA.projects.find(function (p) { return p.id === projectId; });
+        const modal = document.getElementById('projectModal');
+        if (!proj || !modal) return;
+        const cfg = getConfig();
+        const url = cfg[proj.id] || HUB_DATA.defaults[proj.id] || '#';
+        const email = cfg.supportEmail || HUB_DATA.defaults.supportEmail;
+
+        const tag = document.getElementById('modalTag');
+        tag.className = 'inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ' + proj.tagClass;
+        tag.textContent = proj.tag + ' • ' + proj.status;
+
+        document.getElementById('modalTitle').textContent = proj.name;
+        document.getElementById('modalDesc').textContent = proj.fullDesc;
+        document.getElementById('modalUrl').textContent = url;
+
+        const launchBtn = document.getElementById('modalLaunchBtn');
+        if (launchBtn) launchBtn.href = url;
+
+        const supportLink = document.getElementById('modalSupportLink');
+        if (supportLink) {
+          supportLink.href = 'mailto:' + email;
+          supportLink.textContent = email;
+        }
+
+        const specsEl = document.getElementById('modalSpecs');
+        specsEl.innerHTML = '';
+        proj.specs.forEach(function (item) {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full ' + proj.dotClass + ' mt-2 shrink-0';
+          const txt = document.createElement('span');
+          txt.textContent = item;
+          li.appendChild(dot);
+          li.appendChild(txt);
+          specsEl.appendChild(li);
+        });
+
+        modal.classList.remove('hidden');
+      };
+
+      window.closeModal = function () {
+        const modal = document.getElementById('projectModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.saveSettings = function (event) {
+        event.preventDefault();
+        const updated = {
+          robvox: document.getElementById('inputRobvox').value.trim(),
+          robsim: document.getElementById('inputRobsim').value.trim(),
+          robsynapse: document.getElementById('inputRobsynapse').value.trim(),
+          supportEmail: document.getElementById('inputEmail').value.trim()
+        };
+        try {
+          localStorage.setItem(HUB_DATA.storageKey, JSON.stringify(updated));
+        } catch (err) {
+          // Ignora
+        }
+        syncSettingsUI();
+        renderGovernance();
+        showToast('Configurações salvas no navegador!');
+      };
+
+      window.resetSettings = function () {
+        try {
+          localStorage.removeItem(HUB_DATA.storageKey);
+        } catch (err) {
+          // Ignora
+        }
+        syncSettingsUI();
+        renderGovernance();
+        showToast('Configurações restauradas para o padrão.');
+      };
+
+      document.addEventListener('click', function (e) {
+        if (e.target.id === 'projectModal') window.closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeModal();
+      });
+
+      /* CANVAS INTERATIVO: REDE NEURAL / SINAPSES */
+      function initNeuralCanvas() {
+        const canvas = document.getElementById('neuralCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        const mouse = { x: null, y: null, radius: 155 };
+
+        window.addEventListener('mousemove', function (e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', function () {
+          mouse.x = null;
+          mouse.y = null;
+        });
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(58, Math.max(24, Math.floor((width * height) / 24000)));
+          nodes = [];
+          for (let i = 0; i < count; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              r: 1.4 + Math.random() * 1.5,
+              color: i % 3 === 0 ? 'rgba(139, 92, 246, 0.72)' : 'rgba(34, 211, 238, 0.72)'
+            });
           }
         }
 
-        for (let i = pulses.length - 1; i >= 0; i--) {
-          const p = pulses[i];
-          p.progress += p.speed;
-          const a = nodes[p.from];
-          const b = nodes[p.to];
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
 
-          if (!a || !b || p.progress >= 1) {
-            if (b) {
-              b.energy = 1;
-              if (p.chain > 0) {
-                nodes.forEach((nextNode, nextIdx) => {
-                  if (nextIdx !== p.to && nextIdx !== p.from) {
-                    const d = Math.hypot(nextNode.x - b.x, nextNode.y - b.y);
-                    if (d < 85 && Math.random() > 0.45) {
-                      pulses.push({
-                        from: p.to,
-                        to: nextIdx,
-                        progress: 0,
-                        speed: 0.032,
-                        chain: 0
-                      });
-                    }
-                  }
-                });
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 135) {
+                const alpha = (1 - d / 135) * 0.24;
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(34, 211, 238, ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 0.8;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
               }
             }
-            pulses.splice(i, 1);
-            continue;
-          }
 
-          const px = a.x + (b.x - a.x) * p.progress;
-          const py = a.y + (b.y - a.y) * p.progress;
+            if (mouse.x !== null && mouse.y !== null) {
+              const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+              if (dm < mouse.radius) {
+                const alpha = (1 - dm / mouse.radius) * 0.45;
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(139, 92, 246, ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+              }
+            }
 
-          ctx.beginPath();
-          ctx.fillStyle = '#C4B5FD';
-          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        nodes.forEach(n => {
-          if (n.energy > 0.05) {
             ctx.beginPath();
-            ctx.fillStyle = `rgba(139, 92, 246, ${(n.energy * 0.35).toFixed(2)})`;
-            ctx.arc(n.x, n.y, 6 + n.energy * 5, 0, Math.PI * 2);
+            ctx.fillStyle = a.color;
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          ctx.beginPath();
-          ctx.fillStyle = n.energy > 0.3 ? '#DDD6FE' : '#8B5CF6';
-          ctx.arc(n.x, n.y, 2.6 + n.energy * 1.4, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        requestAnimationFrame(renderSynapse);
-      }
-
-      renderSynapse();
-    }
-
-    // -------------------------------------------------------------------------
-    // 8. MODAIS, BRAND SYSTEM SWATCHES & INICIALIZAÇÃO
-    // -------------------------------------------------------------------------
-    function openConfigModal() {
-      const cfg = getConfig();
-      document.getElementById('inputRobvoxWeb').value = cfg.robvoxWeb;
-      document.getElementById('inputRobvoxApk').value = cfg.robvoxApk;
-      document.getElementById('inputRobsimWeb').value = cfg.robsimWeb;
-      document.getElementById('inputRobsynapseWeb').value = cfg.robsynapseWeb;
-      document.getElementById('inputSupportEmail').value = cfg.supportEmail;
-
-      const modal = document.getElementById('configModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeConfigModal() {
-      const modal = document.getElementById('configModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openGuideModal() {
-      const modal = document.getElementById('guideModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeGuideModal() {
-      const modal = document.getElementById('guideModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    const LEGAL_DOCS = {
-      terms: {
-        badge: 'Termos de Uso • EULA',
-        title: 'Termos de Uso do Ecossistema Rob | Hub',
-        body: `
-          <p>Ao acessar o <strong>Rob | Hub</strong> e suas soluções (<strong>RobVox</strong>, <strong>RobSim</strong> e <strong>RobSynapse</strong>), o usuário concorda em utilizá-los exclusivamente para fins educacionais, acadêmicos, de estudo ou simulação.</p>
-          <p><strong>1. Propriedade Intelectual:</strong> Todo o código, identidade visual, símbolos e estruturas do ecossistema pertencem ao Rob | Hub Ecosystem. É vedada a cópia não autorizada, engenharia reversa ou redistribuição comercial sem licença expressa.</p>
-          <p><strong>2. Versões Beta e Em Construção:</strong> Módulos em fase Beta ou em construção (como o RobSynapse) podem apresentar ajustes, alterações de parâmetros ou indisponibilidades temporárias.</p>
-          <p><strong>3. Limitação de Responsabilidade:</strong> O ecossistema é fornecido conforme disponibilidade ("as is"), sem garantia de adequação a finalidades clínicas assistenciais em pacientes reais.</p>
-        `
-      },
-      privacy: {
-        badge: 'Privacidade • Lei nº 13.709/2018',
-        title: 'Política de Privacidade (LGPD)',
-        body: `
-          <p>O <strong>Rob | Hub Ecosystem</strong> respeita a privacidade dos usuários em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).</p>
-          <p><strong>1. Dados e Armazenamento Local:</strong> Preferências de tema, URLs configuradas no painel e estados de interface podem ser armazenados localmente no navegador (<code>localStorage</code>). Documentos importados no RobVox permanecem sob controle do usuário.</p>
-          <p><strong>2. Contato e Chaves de Acesso:</strong> Informações enviadas pelo canal de suporte ou validação de chaves são utilizadas estritamente para atendimento, diagnóstico técnico e controle de acesso educacional.</p>
-          <p><strong>3. Direitos do Titular:</strong> O usuário pode solicitar informações, correção ou eliminação de dados pelo e-mail institucional configurado no hub.</p>
-        `
-      },
-      disclaimer: {
-        badge: 'Governança • RobSynapse & RobSim',
-        title: 'Aviso Legal, Responsabilidade Clínica & Propriedade Intelectual',
-        body: `
-          <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-amber-800 dark:text-amber-200 text-xs">
-            <strong>Finalidade Exclusivamente Educacional:</strong> O <strong>RobSim</strong> e o <strong>RobSynapse</strong> são ferramentas de simulação e apoio ao raciocínio educacional/neurofuncional. Não constituem dispositivo médico para diagnóstico, monitoramento ou tratamento de pacientes reais.
-          </div>
-          <p><strong>Esquema Neural &amp; Responsabilidade do RobSynapse:</strong> O RobSynapse utiliza a identidade visual neural/cognitiva (<strong>Violeta Neural #8B5CF6</strong>, <strong>Lavanda Sináptica #A78BFA</strong> e <strong>Índigo Profundo #4F46E5</strong>) e mantém aviso explícito de responsabilidade para que sugestões ou simulações cognitivas sejam sempre validadas por profissionais habilitados em contextos reais.</p>
-          <p><strong>Direitos Autorais e Conteúdos:</strong> O RobVox atua como ferramenta de leitura/síntese para conteúdos de posse ou direito legítimo do usuário, cabendo a este respeitar os direitos autorais de terceiros.</p>
-        `
-      }
-    };
-
-    function openLegalModal(docKey) {
-      const doc = LEGAL_DOCS[docKey] || LEGAL_DOCS.disclaimer;
-      document.getElementById('legalModalBadge').textContent = doc.badge;
-      document.getElementById('legalModalTitle').textContent = doc.title;
-      document.getElementById('legalModalContent').innerHTML = doc.body;
-      const modal = document.getElementById('legalModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeLegalModal() {
-      const modal = document.getElementById('legalModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-      initTheme();
-      applyConfigToDOM();
-      initRobVoxPlayer();
-      initRobSimCanvas();
-      initRobSynapseCanvas();
-
-      // Menu Mobile
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
-
-      // Brand System: Clique para copiar código HEX
-      document.querySelectorAll('.brand-swatch').forEach(swatch => {
-        swatch.addEventListener('click', () => {
-          const hex = swatch.dataset.hex;
-          const name = swatch.dataset.name;
-          const accentMap = {
-            '#3B82F6': 'robhub',
-            '#10B981': 'emerald',
-            '#0EA5E9': 'cyan',
-            '#8B5CF6': 'violet',
-            '#F59E0B': 'amber'
-          };
-          copyTextToClipboard(hex, `Cor ${hex} (${name}) copiada!`, accentMap[hex] || 'robhub');
-        });
-      });
-
-      // Modal Configuração
-      document.getElementById('openConfigBtn').addEventListener('click', openConfigModal);
-      document.getElementById('closeConfigBtn').addEventListener('click', closeConfigModal);
-      document.getElementById('configModal').addEventListener('click', (e) => {
-        if (e.target.id === 'configModal') closeConfigModal();
-      });
-
-      document.getElementById('configForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const newConfig = {
-          robvoxWeb: document.getElementById('inputRobvoxWeb').value.trim() || DEFAULT_CONFIG.robvoxWeb,
-          robvoxApk: document.getElementById('inputRobvoxApk').value.trim() || DEFAULT_CONFIG.robvoxApk,
-          robsimWeb: document.getElementById('inputRobsimWeb').value.trim() || DEFAULT_CONFIG.robsimWeb,
-          robsynapseWeb: document.getElementById('inputRobsynapseWeb').value.trim() || DEFAULT_CONFIG.robsynapseWeb,
-          supportEmail: document.getElementById('inputSupportEmail').value.trim() || DEFAULT_CONFIG.supportEmail
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newConfig));
-        applyConfigToDOM();
-        closeConfigModal();
-        showToast('Links do ecossistema salvos com sucesso!', 'robhub');
-      });
-
-      document.getElementById('resetConfigBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        applyConfigToDOM();
-        closeConfigModal();
-        showToast('Links restaurados para o padrão.', 'cyan');
-      });
-
-      // Modal Guia RobSim
-      document.getElementById('openGuideBtn').addEventListener('click', openGuideModal);
-      document.getElementById('closeGuideBtn').addEventListener('click', closeGuideModal);
-      document.getElementById('guideModal').addEventListener('click', (e) => {
-        if (e.target.id === 'guideModal') closeGuideModal();
-      });
-
-      // Modal Documentos Legais
-      document.getElementById('closeLegalBtn').addEventListener('click', closeLegalModal);
-      document.getElementById('legalConfirmBtn').addEventListener('click', closeLegalModal);
-      document.getElementById('legalModal').addEventListener('click', (e) => {
-        if (e.target.id === 'legalModal') closeLegalModal();
-      });
-
-      // Cópia de e-mail institucional
-      document.getElementById('copyEmailBtn').addEventListener('click', () => {
-        const email = getConfig().supportEmail;
-        copyTextToClipboard(email, 'E-mail institucional copiado!', 'robhub');
-      });
-
-      // Formulário de Chave Beta / Alpha
-      document.getElementById('betaKeyForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('betaKeyInput');
-        const val = input.value.trim();
-        if (!val) {
-          showToast('Digite uma chave de acesso para validar.', 'cyan');
-          return;
+          window.requestAnimationFrame(animate);
         }
-        input.value = '';
-        showToast(`Chave "${val.toUpperCase()}" registrada no ecossistema Rob | Hub!`, 'robhub');
+
+        resize();
+        window.addEventListener('resize', resize);
+        animate();
+      }
+
+      /* INICIALIZAÇÃO */
+      window.addEventListener('DOMContentLoaded', function () {
+        try {
+          if (localStorage.getItem(HUB_DATA.contrastKey) === '1') {
+            document.body.classList.add('high-contrast');
+          }
+        } catch (err) {
+          // Ignora
+        }
+        renderHero();
+        renderHomeModules();
+        renderCategoryFilters();
+        renderEcosystemGrid();
+        renderGovernance();
+        syncSettingsUI();
+        initNeuralCanvas();
       });
-    });
+    })();
   </script>
 </body>
 </html>
